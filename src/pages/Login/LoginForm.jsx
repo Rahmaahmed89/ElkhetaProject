@@ -55,7 +55,8 @@ export default function LoginForm({ onSubmit }) {
     console.log("[v0] Login submitted:", values);
 
     // الانتقال إلى صفحة Home
-    navigate("/Home");
+    navigate("/dashboard");
+   // navigate("/Home");
 
   } catch {
     setAuthError(AUTH_ERROR_MESSAGE);
