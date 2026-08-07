@@ -37,7 +37,7 @@
 
   --background: oklch(1 0 0);
 
-  --foreground:#cf112d  ;
+  --foreground:#000000  ;
 
   --card: oklch(1 0 0);
 
@@ -52,7 +52,7 @@
 
   --primary-foreground: oklch(0.985 0 0);
 
-  --secondary: oklch(0.97 0 0);
+  --secondary: oklch(84.531% 0.00441 16.047);
 
   --secondary-foreground: oklch(0.205 0 0);
 
@@ -62,7 +62,7 @@
 
   --accent-foreground: oklch(0.205 0 0);
 
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(59.442% 0.24075 28.931);
 
   --input: oklch(0.922 0 0);
 

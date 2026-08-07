@@ -1,56 +1,34 @@
 import Sidebar from "./Sidebar";
-import { ChevronLeft } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
-/**
- * Reusable HomeLayout component.
- * Sets up a two-column responsive screen layout using Tailwind CSS.
- * Sidebar remains always visible on the left (or top on mobile devices) without layout transformation.
- */
-export default function HomeLayout({ children }) {
+
+export default function HomeLayout() {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-<div className="relative flex min-h-screen w-full bg-background">
-        <Sidebar
+    <div className="relative flex min-h-screen w-full bg-background overflow-x-hidden">
+      
+      {/* Sidebar */}
+      <Sidebar
         collapsed={collapsed}
         setCollapsed={setCollapsed}
+        mobileOpen={mobileOpen}
+        setMobileOpen={setMobileOpen}
       />
-<button
-  onClick={() => setCollapsed(!collapsed)}
-  className={`
-    absolute
-    top-8
-    z-50
-    h-8
-    w-8
-    rounded-full
-    bg-card
-    border
-    border-border
-    shadow-lg
-    flex
-    items-center
-    justify-center
-    transition-all
-    hover:shadow-xl
-    hover:bg-gray-100
-    ${
-collapsed
-  ? "left-[72px]"
-  : "left-[270px]"
-  }
-  `}
->
-  <ChevronLeft
-    className={`h-4 w-4 text-[var(--text-h)] transition-transform duration-300 ${
-      collapsed ? "rotate-180" : ""
-    }`}
-  />
-</button>
-  
-      <main className="flex-1 p-6 transition-all duration-300">
-    <Outlet />
+
+      {/* Mobile Toggle Button */}
+      <button
+        type="button"
+        onClick={() => setMobileOpen(!mobileOpen)}
+        className="fixed left-3 top-3 z-[60] flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card shadow-md md:hidden"
+      >
+        {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+      </button>
+
+      {/* Main Page Content - يأخذ كامل العرض المتبقي تلقائياً */}
+<main className="w-full flex-1 px-4 pb-4 pt-2 md:px-6 md:pb-6 md:pt-3 transition-all">        <Outlet />
       </main>
     </div>
   );
