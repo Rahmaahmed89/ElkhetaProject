@@ -7,7 +7,7 @@ import Task from "@/pages/Task/Task";
 import Schedule from "@/pages/Schedule/Schedule";
 import Communication from "@/pages/Communication/Communication";
 import Meeting from "@/pages/Meeting/Meeting";
-import People from "@/pages/People/People";
+import People from "@/pages/People/PeopleScreen";
 import OnlineUsers from "@/pages/OnlineUsers/OnlineUsers";
 
 export default function AppRouter() {

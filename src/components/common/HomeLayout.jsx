@@ -8,7 +8,8 @@ export default function HomeLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="relative flex min-h-screen w-full bg-background overflow-x-hidden">
+    // 🔴 التعديل هنا: استخدام h-screen و overflow-hidden لتثبيت الشاشة
+    <div className="relative flex h-screen w-full bg-background overflow-hidden">
       
       {/* Sidebar */}
       <Sidebar
@@ -27,8 +28,9 @@ export default function HomeLayout() {
         {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
-      {/* Main Page Content - يأخذ كامل العرض المتبقي تلقائياً */}
-<main className="w-full flex-1 px-4 pb-4 pt-2 md:px-6 md:pb-6 md:pt-3 transition-all">        <Outlet />
+      {/* 🔵 التعديل هنا: إضافة h-full و overflow-y-auto لجعل المحتوى فقط هو ما يعمل Scroll */}
+      <main className="w-full flex-1 h-full overflow-y-auto px-4 pb-4 pt-2 md:px-6 md:pb-6 md:pt-3 transition-all">
+        <Outlet />
       </main>
     </div>
   );
