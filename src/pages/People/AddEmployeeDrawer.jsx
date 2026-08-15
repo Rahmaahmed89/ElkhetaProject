@@ -229,7 +229,7 @@ export default function AddEmployeeDrawer({ isOpen, onClose, onSaveEmployee, ini
                       className="w-full h-10 px-3 text-xs border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-purple-600 transition"
                     >
                       <option value="Active">Active</option>
-                      <option value="Inactive">Inactive</option>
+                      <option value="Inactive">InActive</option>
                     </select>
                   </div>
                 </div>

@@ -34,7 +34,7 @@ export default function EmployeeCard({ employee, onEdit, onDelete }) {
               isActive ? "bg-emerald-500" : "bg-slate-400"
             }`}
           />
-          {isActive ? "Active" : "Inactive"}
+          {isActive ? "Active" : "InActive"}
         </span>
       </div>
 
