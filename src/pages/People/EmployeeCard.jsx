@@ -5,7 +5,6 @@ export default function EmployeeCard({ employee, onEdit, onDelete }) {
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef(null);
 
-  // إغلاق القائمة عند الضغط في أي مكان خارجها
   useEffect(() => {
     function handleClickOutside(event) {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -16,22 +15,43 @@ export default function EmployeeCard({ employee, onEdit, onDelete }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const isActive = employee.status === "Active" || !employee.status;
+
   return (
     <div className="bg-white rounded-2xl border border-slate-100 p-5 shadow-xs hover:shadow-md transition relative flex flex-col items-center text-center">
       
+      {/* 🔴 شارة الحالة (Active / Inactive) */}
+      <div className="absolute top-4 left-4">
+        <span
+          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+            isActive
+              ? "bg-emerald-50 text-emerald-600 border border-emerald-200"
+              : "bg-slate-100 text-slate-500 border border-slate-200"
+          }`}
+        >
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              isActive ? "bg-emerald-500" : "bg-slate-400"
+            }`}
+          />
+          {isActive ? "Active" : "Inactive"}
+        </span>
+      </div>
+
       {/* 🔴 زر الـ 3 نقط وقائمة الخيارات */}
       <div className="absolute top-4 right-4" ref={menuRef}>
         <button
+          type="button"
           onClick={() => setShowMenu(!showMenu)}
           className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition cursor-pointer"
         >
           <MoreVertical className="w-4 h-4" />
         </button>
 
-        {/* القائمة المنسدلة */}
         {showMenu && (
-          <div className="absolute right-0 mt-1 w-32 bg-white rounded-xl shadow-lg border border-slate-100 py-1.5 z-20 animate-in fade-in zoom-in-95 duration-100">
+          <div className="absolute right-0 mt-1 w-32 bg-white rounded-xl shadow-lg border border-slate-100 py-1.5 z-20">
             <button
+              type="button"
               onClick={() => {
                 setShowMenu(false);
                 onEdit(employee);
@@ -42,6 +62,7 @@ export default function EmployeeCard({ employee, onEdit, onDelete }) {
               Edit
             </button>
             <button
+              type="button"
               onClick={() => {
                 setShowMenu(false);
                 onDelete(employee.id);
@@ -56,7 +77,7 @@ export default function EmployeeCard({ employee, onEdit, onDelete }) {
       </div>
 
       {/* صورة الموظف */}
-      <div className="w-16 h-16 rounded-full overflow-hidden mb-3 border border-slate-100 bg-slate-50 flex items-center justify-center">
+      <div className="w-16 h-16 rounded-full overflow-hidden mt-3 mb-3 border border-slate-100 bg-slate-50 flex items-center justify-center">
         <img
           src={employee.avatar}
           alt={employee.name}

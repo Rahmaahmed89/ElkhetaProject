@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { X, Upload, Eye, EyeOff, User } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-
 export default function AddEmployeeDrawer({ isOpen, onClose, onSaveEmployee, initialData }) {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -11,13 +10,11 @@ export default function AddEmployeeDrawer({ isOpen, onClose, onSaveEmployee, ini
     password: "",
     role: "Sales Manager",
     status: "Active",
-    photo: null,
   });
 
   const [showPassword, setShowPassword] = useState(false);
   const [previewImage, setPreviewImage] = useState(null);
 
-  // إعادة ملء النموذج إذا كان وضع تعديل
   useEffect(() => {
     if (initialData) {
       setFormData({
@@ -27,7 +24,6 @@ export default function AddEmployeeDrawer({ isOpen, onClose, onSaveEmployee, ini
         password: initialData.password || "",
         role: initialData.role || "Sales Manager",
         status: initialData.status || "Active",
-        photo: null,
       });
       setPreviewImage(initialData.avatar || null);
     } else {
@@ -38,7 +34,6 @@ export default function AddEmployeeDrawer({ isOpen, onClose, onSaveEmployee, ini
         password: "",
         role: "Sales Manager",
         status: "Active",
-        photo: null,
       });
       setPreviewImage(null);
     }
@@ -52,7 +47,6 @@ export default function AddEmployeeDrawer({ isOpen, onClose, onSaveEmployee, ini
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
-      setFormData((prev) => ({ ...prev, photo: file }));
       setPreviewImage(URL.createObjectURL(file));
     }
   };
@@ -64,8 +58,10 @@ export default function AddEmployeeDrawer({ isOpen, onClose, onSaveEmployee, ini
       id: initialData ? initialData.id : Date.now(),
       name: formData.fullName,
       role: formData.role,
+      status: formData.status, // 💡 التأكد من حفظ الحالة المختارة
       email: formData.email,
       phone: formData.phone,
+      password: formData.password,
       joinedDate: initialData
         ? initialData.joinedDate
         : `joined ${new Date().toLocaleDateString("en-GB", {
@@ -220,6 +216,7 @@ export default function AddEmployeeDrawer({ isOpen, onClose, onSaveEmployee, ini
                       <option value="Coordinator">Coordinator</option>
                       <option value="Developer">Developer</option>
                       <option value="UI/UX Designer">UI/UX Designer</option>
+                      <option value="Agent">Agent</option>
                     </select>
                   </div>
 
